@@ -5,3 +5,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
 })
+
+
+//  npx.cmd json-server db.json --port 3001

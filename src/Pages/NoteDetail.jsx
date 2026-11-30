@@ -1,44 +1,24 @@
-
-import { useEffect, useState } from "react";
+import {useState} from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { deleteNote } from "../api";
+import { useNotes } from "../context/NotesContext";
+
 
 function NoteDetail() {
+
+  const { state, dispatch } = useNotes();
+  const notes = state.notes;
+
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const [note, setNote] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const note = notes.find(
+  (item) => String(item.id) === String(id)
+);
   const [deleting, setDeleting] = useState(false);
 
-  // Fetch note details
-  useEffect(() => {
-    async function fetchNote() {
-      try {
-        setLoading(true);
+ 
 
-        const response = await fetch(
-          `http://localhost:3001/notes/${id}`
-        );
-
-        if (!response.ok) {
-          throw new Error("Note not found");
-        }
-
-        const data = await response.json();
-        setNote(data);
-      } catch (error) {
-        console.error(error);
-        setNote(null);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchNote();
-  }, [id]);
-
-  // Delete note
   async function handleDelete() {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this note?"
@@ -51,6 +31,11 @@ function NoteDetail() {
 
       await deleteNote(id);
 
+      dispatch({
+        type: "DELETE",
+        payload: id,
+       });
+
       navigate("/");
     } catch (error) {
       console.error(error);
@@ -60,9 +45,6 @@ function NoteDetail() {
     }
   }
 
-  if (loading) {
-    return <p>Loading note...</p>;
-  }
 
   if (!note) {
     return (

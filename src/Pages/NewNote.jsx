@@ -2,32 +2,35 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import NoteForm from "../NoteForm";
+import  { useNotes } from "../context/NotesContext";
+import { addNote } from "../api";
+
+
 
 function NewNote() {
   const navigate = useNavigate();
+  
   const [saving, setSaving] = useState(false);
+  const { dispatch } = useNotes();
+
+
 
   async function handleAddNote(noteDetails) {
     try {
       setSaving(true);
 
-      const response = await fetch(
-        "http://localhost:3001/notes",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(noteDetails),
-        }
-      );
+      const createdNote = await addNote(noteDetails);
 
-      if (!response.ok) {
-        throw new Error("Failed to create note");
-      }
+     dispatch({
+       type: "ADD",
+       payload: createdNote,
+    });
+
+
 
       navigate("/");
       return true;
+
     } catch (error) {
       console.error(error);
       alert("Failed to save note");

@@ -1,6 +1,6 @@
 import "./App.css"; 
 import { useEffect, useState } from "react";
-import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 
 import Header from "./Header";
 
@@ -13,18 +13,17 @@ import PinnedNotesPage from "./Pages/PinnedNotesPage";
 import NotFound from "./Pages/NotFound";
 
 import {
-  getNotes,
-  updateNote,
-  deleteNote,
+  getNotes
 } from "./api";
 
+
+import { useNotes } from "./context/NotesContext";
+
 function App() {
-  const [notes, setNotes] = useState([]);
+  const { dispatch } = useNotes();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const location = useLocation();
-  const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchAllNotes() {
@@ -33,7 +32,7 @@ function App() {
         setError("");
 
         const data = await getNotes();
-        setNotes(data);
+        dispatch({ type: "LOAD", payload: data });
       } catch (error) {
         console.error(error);
         setError("Unable to load notes. Check JSON Server.");
@@ -43,58 +42,13 @@ function App() {
     }
 
     fetchAllNotes();
-  }, [location.pathname]);
+  }, [dispatch]);
 
-  // Pin and unpin note
-  async function handlePin(id) {
-    const note = notes.find(
-      (item) => String(item.id) === String(id)
-    );
-
-    if (!note) return;
-
-    try {
-      const updatedNote = await updateNote(id, {
-        isPinned: !note.isPinned,
-      });
-
-      setNotes((prevNotes) =>
-        prevNotes.map((item) =>
-          String(item.id) === String(id)
-            ? updatedNote
-            : item
-        )
-      );
-    } catch (error) {
-      console.error(error);
-      alert("Failed to update pin");
-    }
-  }
-
-  // Delete note
-  async function handleDelete(id) {
-    try {
-      await deleteNote(id);
-
-      setNotes((prevNotes) =>
-        prevNotes.filter(
-          (note) => String(note.id) !== String(id)
-        )
-      );
-    } catch (error) {
-      console.error(error);
-      alert("Failed to delete note");
-    }
-  }
-
-  // Navigate to edit page
-  function handleEdit(id) {
-    navigate(`/edit/${id}`);
-  }
 
   return (
     <div className="app">
       <Header />
+
 
       <div className="main-layout">
         
@@ -107,49 +61,17 @@ function App() {
             <p>Loading notes...</p>
           ) : (
             <Routes>
-              <Route
-                path="/"
-                element={
-                  <Home
-                    notes={notes}
-                    onPin={handlePin}
-                    onEdit={handleEdit}
-                    onDelete={handleDelete}
-                  />
-                }
-              />
+              <Route path="/" element={<Home />} />
 
-              <Route
-                path="/note/:id"
-                element={<NoteDetail />}
-              />
+             <Route path="/pinned" element={<PinnedNotesPage />} />
 
-              <Route
-                path="/new"
-                element={<NewNote />}
-              />
+              <Route  path="/note/:id"element={<NoteDetail />}/>
 
-              <Route
-                path="/edit/:id"
-                element={<EditNote />}
-              />
+              <Route path="/new" element={<NewNote />}/>
 
-              <Route
-                path="/pinned"
-                element={
-                  <PinnedNotesPage
-                    notes={notes}
-                    onPin={handlePin}
-                    onEdit={handleEdit}
-                    onDelete={handleDelete}
-                  />
-                }
-              />
+              <Route path="/edit/:id" element={<EditNote />}/>
 
-              <Route
-                path="*"
-                element={<NotFound />}
-              />
+              <Route path="*" element={<NotFound />}/>
             </Routes>
           )}
         </main>

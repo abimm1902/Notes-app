@@ -2,18 +2,18 @@
 import "./NotesGrid.css";
 import NoteCard from "./NoteCard";
 
-function NotesGrid(props) {
+function NotesGrid({ notes, onPin, onEdit, onDelete }) {
   return (
     <section className="notes-section">
       <h2>All Notes</h2>
 
       <div className="notes-grid">
-        {props.notes.length === 0 ? (
+        {notes.length === 0 ? (
   <p className="empty-message">
     No notes found. Try another search or category.
   </p>
 ) : (
-          props.notes.map((note) => (
+          notes.map((note) => (
             <NoteCard
               key={note.id}
               id={note.id}
@@ -23,9 +23,9 @@ function NotesGrid(props) {
               date={note.date}
               color={note.color}
               isPinned={note.isPinned}
-              onPin={props.onPin}
-              onEdit={props.onEdit}
-              onDelete={props.onDelete}
+              onPin={onPin}
+              onEdit={onEdit}
+              onDelete={onDelete}
             />
             
           ))

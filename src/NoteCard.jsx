@@ -1,41 +1,41 @@
 import { Link } from "react-router-dom";
 import "./NoteCard.css";
 
-function NoteCard(props) {
+function NoteCard({ id, title, content, category, date, color, isPinned, onPin, onEdit, onDelete }) {
   return (
     <div
       className="note-card"
-      style={{ backgroundColor: props.color }}
+      style={{ backgroundColor: color }}
     >
       <div className="note-header">
-        <h3>{props.title}</h3>
+        <h3>{title}</h3>
 
-        <span onClick={() => props.onPin(props.id)}>
-          {props.isPinned ? "📌" : "📍"}
+        <span onClick={() => onPin(id)}>
+          {isPinned ? "📌" : "📍"}
         </span>
       </div>
 
       <p className="note-content">
-        {props.content}
+        {content}
       </p>
 
-        <Link to={`/note/${props.id}`}>
+        <Link to={`/note/${id}`}>
         View Details
       </Link>
       
       <div className="note-category">
-        {props.category}
+        {category}
       </div>
 
       <div className="note-footer">
-        <span>{props.date}</span>
+        <span>{date}</span>
 
         <div className="note-actions">
-          <span onClick={() => props.onEdit(props.id)}>
+          <span onClick={() => onEdit(id)}>
             ✏️
           </span>
 
-          <span onClick={() => props.onDelete(props.id)}>
+          <span onClick={() => onDelete(id)}>
             🗑️
           </span>
         </div>

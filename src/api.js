@@ -64,3 +64,20 @@ export const deleteNote = async (id) => {
 
   return true;
 };
+
+
+export async function addNote(noteDetails) {
+  const response = await fetch("http://localhost:3001/notes", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(noteDetails),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to create note");
+  }
+
+  return await response.json();
+}

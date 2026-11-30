@@ -1,8 +1,11 @@
 
 import "./Sidebar.css";
+import { useNotes } from "./context/NotesContext";
 
-function Sidebar(props) {
-  const categories = ["All", "Work", "Personal", "Ideas"];
+function Sidebar({selectedCategory, onCategoryChange}) {
+  const {state} =useNotes();
+  const notes = state.notes;
+  const categories = ["All", "Work", "Personal", "Ideas", "Others"];
 
   return (
     <div className="sidebar">
@@ -12,8 +15,8 @@ function Sidebar(props) {
         {categories.map((category) => {
           const count =
             category === "All"
-              ? (props.notes || []).length
-              :(props.notes || []).filter(
+              ? (notes || []).length
+              :(notes || []).filter(
                   (note) => note.category === category
                 ).length;
 
@@ -21,9 +24,9 @@ function Sidebar(props) {
             <li
               key={category}
               className={
-                props.selectedCategory === category ? "active" : ""
+                selectedCategory === category ? "active" : ""
               }
-              onClick={() => props.onCategoryChange(category)}
+              onClick={() => onCategoryChange(category)}
             >
               {category} <span>{count}</span>
             </li>

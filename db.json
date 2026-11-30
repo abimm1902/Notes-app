@@ -2,26 +2,42 @@
   "notes": [
     {
       "title": "Learn React",
-      "content": "Today Topics: Promise,React Router and Hooks concept.",
+      "content": "Today Topics: Promise,React Router and Hooks concept. djhb j ",
       "category": "Work",
       "color": "#c8f2d0",
       "id": "On4tIDMK1xE",
       "isPinned": true
     },
     {
-      "title": "my work",
-      "content": "kfjcv lkdfn c",
-      "category": "Work",
+      "title": "My Idea",
+      "content": " dkcj ;kc  jhfc  j kj ",
+      "category": "Ideas",
       "color": "#fff0a8",
-      "id": "W_ePRi5H5Dg",
+      "id": "HnrD-1JX7RQ",
       "isPinned": true
     },
     {
-      "title": "My Idea",
-      "content": " dkcj ;kc ",
+      "title": "uhnkjopfmb ",
+      "content": " kjlvm rf'pln rfvlk ",
       "category": "Ideas",
       "color": "#fff0a8",
-      "id": "HnrD-1JX7RQ"
+      "id": "IYIhGwpAjOI",
+      "isPinned": false
+    },
+    {
+      "title": " kcj vdflkj ,dfv ",
+      "content": " kjsx  kdc  jhfc id b fkj.",
+      "category": "Ideas",
+      "color": "#d9c8ff",
+      "id": "aOnUHZXXT0Q",
+      "isPinned": false
+    },
+    {
+      "title": "My personal note",
+      "content": "jhc kfn m c",
+      "category": "Personal",
+      "color": "#d9c8ff",
+      "id": "HWlLvI0HoU4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

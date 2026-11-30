@@ -1,63 +1,39 @@
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import NoteForm from "../NoteForm";
+import { useNotes } from "../context/NotesContext";
+import { updateNote } from "../api";
+
+
 
 function EditNote() {
   const { id } = useParams();
   const navigate = useNavigate();
-
-  const [note, setNote] = useState(null);
+  
+  const {state, dispatch} = useNotes();
+  const notes = state.notes;
+  
+  const note = notes.find(
+  (item) => String(item.id) === String(id)
+  );
   const [saving, setSaving] = useState(false);
-  const [loading, setLoading] = useState(true);
-
-  // Fetch existing note
-  useEffect(() => {
-    async function fetchNote() {
-      try {
-        const response = await fetch(
-          `http://localhost:3001/notes/${id}`
-        );
-
-        if (!response.ok) {
-          throw new Error("Note not found");
-        }
-
-        const data = await response.json();
-        setNote(data);
-      } catch (error) {
-        console.error(error);
-        setNote(null);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchNote();
-  }, [id]);
-
+  
   // Update existing note
   async function handleUpdateNote(noteDetails) {
     try {
       setSaving(true);
 
-      const response = await fetch(
-        `http://localhost:3001/notes/${id}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(noteDetails),
-        }
-      );
+      const updatedNote = await updateNote(id, noteDetails);
 
-      if (!response.ok) {
-        throw new Error("Failed to update note");
-      }
+      dispatch({
+         type: "UPDATE",
+         payload: updatedNote,
+      });
 
       navigate(`/note/${id}`);
       return true;
+
     } catch (error) {
       console.error(error);
       alert("Failed to update note");
@@ -66,10 +42,9 @@ function EditNote() {
       setSaving(false);
     }
   }
-
-  if (loading) return <p>Loading note...</p>;
-
-  if (!note) return <p>Note not found</p>;
+  if (!note) {
+  return <p>Note not found</p>;
+}
 
   return (
     <div className="edit-note-page">
