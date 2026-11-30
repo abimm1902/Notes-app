@@ -1,34 +1,27 @@
 {
   "notes": [
     {
-      "id": "2",
-      "title": "Practice JavaScript",
-      "content": "Learn array methods.",
-      "category": "Personal",
-      "pinned": false,
-      "isPinned": false,
-      "color": "#d9c8ff"
-    },
-    {
-      "title": "sdxc",
-      "content": "dcfz rgvrgv dfhnb   sfdc ",
+      "title": "Learn React",
+      "content": "Today Topics: Promise,React Router and Hooks concept.",
       "category": "Work",
-      "color": "#ffcbd8",
-      "id": "FfuMxQaBUCE"
+      "color": "#c8f2d0",
+      "id": "On4tIDMK1xE",
+      "isPinned": true
     },
     {
-      "title": " jhc  dlkfv dv kl ",
-      "content": "fvfv  fvvfgv thbg tb ,vfgv asdfc rv .",
+      "title": "my work",
+      "content": "kfjcv lkdfn c",
+      "category": "Work",
+      "color": "#fff0a8",
+      "id": "W_ePRi5H5Dg",
+      "isPinned": true
+    },
+    {
+      "title": "My Idea",
+      "content": " dkcj ;kc ",
       "category": "Ideas",
       "color": "#fff0a8",
-      "id": "1fE3rVxT0XM"
-    },
-    {
-      "title": "hgfv jn ;o ovd",
-      "content": "fvcd we[eo fk ",
-      "category": "Work",
-      "color": "#ffcbd8",
-      "id": "-OsY-rehwtA"
+      "id": "HnrD-1JX7RQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
