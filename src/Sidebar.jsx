@@ -1,37 +1,44 @@
 
-import "./Sidebar.css";
 import { useNotes } from "./context/NotesContext";
 
-function Sidebar({selectedCategory, onCategoryChange}) {
-  const {state} =useNotes();
+function Sidebar({ selectedCategory, onCategoryChange }) {
+  const { state } = useNotes();
   const notes = state.notes;
   const categories = ["All", "Work", "Personal", "Ideas", "Others"];
 
   return (
-    <div className="sidebar">
-      <h3>Categories</h3>
+    <div className="w-full min-h-auto shrink-0 bg-[#03010a] px-6 py-5 md:w-[240px] md:min-w-[240px] md:min-h-[calc(100vh-60px)] md:p-[25px]">
 
-      <ul>
+      <h3 className="mb-3 text-[#a9a5a5] md:mb-5">
+        Categories
+      </h3>
+
+      <ul className="flex flex-wrap gap-2 p-0 md:block md:list-none">
+
         {categories.map((category) => {
           const count =
             category === "All"
               ? (notes || []).length
-              :(notes || []).filter(
+              : (notes || []).filter(
                   (note) => note.category === category
                 ).length;
 
           return (
             <li
               key={category}
-              className={
-                selectedCategory === category ? "active" : ""
-              }
+              className={`mb-0 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#eee] bg-white px-3 py-3 text-[#a9a5a5] md:mb-2 md:justify-between md:border-0 md:bg-transparent ${
+                selectedCategory === category
+                  ? "bg-[#e9e3ff] font-bold text-[#090418] md:bg-[#e9e3ff]"
+                  : ""
+              }`}
               onClick={() => onCategoryChange(category)}
             >
-              {category} <span>{count}</span>
+              {category}
+              <span>{count}</span>
             </li>
           );
         })}
+
       </ul>
     </div>
   );

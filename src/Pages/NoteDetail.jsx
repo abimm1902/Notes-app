@@ -1,11 +1,10 @@
-import {useState} from "react";
+
+import { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { deleteNote } from "../api";
 import { useNotes } from "../context/NotesContext";
 
-
 function NoteDetail() {
-
   const { state, dispatch } = useNotes();
   const notes = state.notes;
 
@@ -13,11 +12,10 @@ function NoteDetail() {
   const navigate = useNavigate();
 
   const note = notes.find(
-  (item) => String(item.id) === String(id)
-);
-  const [deleting, setDeleting] = useState(false);
+    (item) => String(item.id) === String(id)
+  );
 
- 
+  const [deleting, setDeleting] = useState(false);
 
   async function handleDelete() {
     const confirmDelete = window.confirm(
@@ -34,7 +32,7 @@ function NoteDetail() {
       dispatch({
         type: "DELETE",
         payload: id,
-       });
+      });
 
       navigate("/");
     } catch (error) {
@@ -45,47 +43,71 @@ function NoteDetail() {
     }
   }
 
-
   if (!note) {
     return (
-      <div>
-        <h2>Note not found</h2>
-        <Link to="/">Back to Home</Link>
+      <div className="m-5 rounded-xl bg-white p-6 shadow-md">
+        <h2 className="mb-4 text-2xl font-bold text-gray-800">
+          Note not found
+        </h2>
+
+        <Link
+          to="/"
+          className="text-blue-600 underline"
+        >
+          Back to Home
+        </Link>
       </div>
     );
   }
 
   return (
     <div
-      className="note-detail"
+      className="m-5 rounded-xl p-6 shadow-[0_2px_10px_rgba(0,0,0,0.1)] md:m-8 md:p-8"
       style={{ backgroundColor: note.color }}
     >
-      <h2>{note.title}</h2>
+      <h2 className="mb-5 break-words text-2xl font-bold text-gray-800">
+        {note.title}
+      </h2>
 
-      <p>{note.content}</p>
-
-      <p>Category: {note.category}</p>
-
-      <p>Date: {note.date}</p>
-
-      <p>
-        Status: {note.isPinned ? "Pinned" : "Not Pinned"}
+      <p className="mb-5 whitespace-pre-wrap break-words text-base leading-7 text-gray-700">
+        {note.content}
       </p>
 
-      <button onClick={() => navigate(`/edit/${id}`)}>
-        Edit Note
-      </button>
+      <p className="mb-3 text-sm text-gray-700">
+        **Category:** {note.category}
+      </p>
 
-      <button
-        onClick={handleDelete}
-        disabled={deleting}
-      >
-        {deleting ? "Deleting..." : "Delete Note"}
-      </button>
+      <p className="mb-3 text-sm text-gray-700">
+        **Date:** {note.date}
+      </p>
 
-      <button onClick={() => navigate("/")}>
-        Back to Home
-      </button>
+      <p className="mb-6 text-sm text-gray-700">
+        **Status:** {note.isPinned ? "Pinned" : "Not Pinned"}
+      </p>
+
+      <div className="flex flex-wrap gap-3">
+        <button
+          onClick={() => navigate(`/edit/${id}`)}
+          className="rounded-lg bg-blue-600 px-5 py-2.5 text-white hover:bg-blue-700"
+        >
+          Edit Note
+        </button>
+
+        <button
+          onClick={handleDelete}
+          disabled={deleting}
+          className="rounded-lg bg-red-600 px-5 py-2.5 text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {deleting ? "Deleting..." : "Delete Note"}
+        </button>
+
+        <button
+          onClick={() => navigate("/")}
+          className="rounded-lg bg-gray-600 px-5 py-2.5 text-white hover:bg-gray-700"
+        >
+          Back to Home
+        </button>
+      </div>
     </div>
   );
 }

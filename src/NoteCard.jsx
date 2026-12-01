@@ -1,36 +1,50 @@
-import { Link } from "react-router-dom";
-import "./NoteCard.css";
 
-function NoteCard({ id, title, content, category, date, color, isPinned, onPin, onEdit, onDelete }) {
+import { Link } from "react-router-dom";
+
+function NoteCard({
+  id,
+  title,
+  content,
+  category,
+  date,
+  color,
+  isPinned,
+  onPin,
+  onEdit,
+  onDelete,
+}) {
   return (
     <div
-      className="note-card"
+      className="flex min-h-[180px] flex-col justify-between rounded-xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
       style={{ backgroundColor: color }}
     >
-      <div className="note-header">
-        <h3>{title}</h3>
+      <div className="flex items-center justify-between">
+        <h3 className="text-lg text-[#333]">{title}</h3>
 
-        <span onClick={() => onPin(id)}>
+        <span
+          className="cursor-pointer"
+          onClick={() => onPin(id)}
+        >
           {isPinned ? "📌" : "📍"}
         </span>
       </div>
 
-      <p className="note-content">
+      <p className="text-sm leading-[1.6] text-[#555]">
         {content}
       </p>
 
-        <Link to={`/note/${id}`}>
+      <Link to={`/note/${id}`} className="text-blue-600 underline">
         View Details
       </Link>
-      
-      <div className="note-category">
+
+      <div className="w-fit rounded-full bg-white/60 px-[10px] py-[5px] text-xs">
         {category}
       </div>
 
-      <div className="note-footer">
+      <div className="mt-[15px] flex items-center justify-between text-xs text-[#555]">
         <span>{date}</span>
 
-        <div className="note-actions">
+        <div className="flex cursor-pointer gap-3">
           <span onClick={() => onEdit(id)}>
             ✏️
           </span>

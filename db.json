@@ -2,31 +2,23 @@
   "notes": [
     {
       "title": "Learn React",
-      "content": "Today Topics: Promise,React Router and Hooks concept. djhb j ",
+      "content": "Today Topics: Promise,React Router and Hooks concept. djhb j",
       "category": "Work",
       "color": "#c8f2d0",
       "id": "On4tIDMK1xE",
       "isPinned": true
     },
     {
-      "title": "My Idea",
-      "content": " dkcj ;kc  jhfc  j kj ",
+      "title": "My Idea ngv",
+      "content": "dkcj ;kc  jhfc  j kj vb",
       "category": "Ideas",
-      "color": "#fff0a8",
+      "color": "#d9c8ff",
       "id": "HnrD-1JX7RQ",
-      "isPinned": true
-    },
-    {
-      "title": "uhnkjopfmb ",
-      "content": " kjlvm rf'pln rfvlk ",
-      "category": "Ideas",
-      "color": "#fff0a8",
-      "id": "IYIhGwpAjOI",
       "isPinned": false
     },
     {
-      "title": " kcj vdflkj ,dfv ",
-      "content": " kjsx  kdc  jhfc id b fkj.",
+      "title": "abhi M",
+      "content": "kjsx  kdc  jhfc id b fkj.hhhhhh",
       "category": "Ideas",
       "color": "#d9c8ff",
       "id": "aOnUHZXXT0Q",
@@ -38,6 +30,49 @@
       "category": "Personal",
       "color": "#d9c8ff",
       "id": "HWlLvI0HoU4"
+    },
+    {
+      "title": "good one",
+      "content": "kj kg ykgm yhlb hb,m",
+      "category": "Others",
+      "color": "#c8f2d0",
+      "id": "Ly65KRRuMBY",
+      "isPinned": false
+    },
+    {
+      "title": "good idea",
+      "content": "vvfbv fgb   fgb dgb dfgb mbn kkkkkkkkkk",
+      "category": "Personal",
+      "color": "#c8f2d0",
+      "id": "58N7xKP6QK8"
+    },
+    {
+      "title": "abinaya",
+      "content": "lkj kjn lkn lkm",
+      "category": "Personal",
+      "color": "#ffcbd8",
+      "id": "jVR_nvmQ6Qg"
+    },
+    {
+      "title": "khb lkjn",
+      "content": "hbjlkhb lhjb kjhb",
+      "category": "Work",
+      "color": "#d9c8ff",
+      "id": "T6CKxQAhSCg"
+    },
+    {
+      "title": "one note",
+      "content": "bjhgv kjhgv kjhgv",
+      "category": "Others",
+      "color": "#d9c8ff",
+      "id": "jxkqF4LMJDY"
+    },
+    {
+      "title": "hhhn",
+      "content": "tdhb g hggb ygfv nb",
+      "category": "Personal",
+      "color": "#c8f2d0",
+      "id": "GKi4aa40n8U"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

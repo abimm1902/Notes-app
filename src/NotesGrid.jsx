@@ -1,18 +1,21 @@
 
-import "./NotesGrid.css";
 import NoteCard from "./NoteCard";
 
 function NotesGrid({ notes, onPin, onEdit, onDelete }) {
   return (
-    <section className="notes-section">
-      <h2>All Notes</h2>
+    <section className="m-5">
 
-      <div className="notes-grid">
+      <h2 className="mb-5 text-[#333]">
+        All Notes
+      </h2>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
+
         {notes.length === 0 ? (
-  <p className="empty-message">
-    No notes found. Try another search or category.
-  </p>
-) : (
+          <p className="col-span-full p-[30px] text-center text-base text-[#777]">
+            No notes found. Try another search or category.
+          </p>
+        ) : (
           notes.map((note) => (
             <NoteCard
               key={note.id}
@@ -27,13 +30,10 @@ function NotesGrid({ notes, onPin, onEdit, onDelete }) {
               onEdit={onEdit}
               onDelete={onDelete}
             />
-            
           ))
         )}
+
       </div>
-
-
-
     </section>
   );
 }

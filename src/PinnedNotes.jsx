@@ -1,68 +1,70 @@
 
-import "./PinnedNotes.css";
 import NoteCard from "./NoteCard";
 import { useNotes } from "./context/NotesContext";
-import {useNavigate} from "react-router-dom";
-import {deleteNote,updateNote} from "./api";
-
+import { useNavigate } from "react-router-dom";
+import { deleteNote, updateNote } from "./api";
 
 function PinnedNotes() {
   const { state, dispatch } = useNotes();
-const notes = state.notes;
+  const notes = state.notes;
 
-const navigate = useNavigate();
+  const navigate = useNavigate();
 
-const pinnedNotes = notes.filter(
-  (note) => note.isPinned
-);
-
-async function handlePin(id) {
-  const note = notes.find(
-    (item) => String(item.id) === String(id)
+  const pinnedNotes = notes.filter(
+    (note) => note.isPinned
   );
 
-  if (!note) return;
+  async function handlePin(id) {
+    const note = notes.find(
+      (item) => String(item.id) === String(id)
+    );
 
-  try {
-    const updatedNote = await updateNote(id, {
-      isPinned: !note.isPinned,
-    });
+    if (!note) return;
 
-    dispatch({
-      type: "UPDATE",
-      payload: updatedNote,
-    });
-  } catch (error) {
-    console.error(error);
-    alert("Failed to update pin");
+    try {
+      const updatedNote = await updateNote(id, {
+        isPinned: !note.isPinned,
+      });
+
+      dispatch({
+        type: "UPDATE",
+        payload: updatedNote,
+      });
+    } catch (error) {
+      console.error(error);
+      alert("Failed to update pin");
+    }
   }
-}
 
-async function handleDelete(id) {
-  try {
-    await deleteNote(id);
+  async function handleDelete(id) {
+    try {
+      await deleteNote(id);
 
-    dispatch({
-      type: "DELETE",
-      payload: id,
-    });
-  } catch (error) {
-    console.error(error);
-    alert("Failed to delete note");
+      dispatch({
+        type: "DELETE",
+        payload: id,
+      });
+    } catch (error) {
+      console.error(error);
+      alert("Failed to delete note");
+    }
   }
-}
 
-function handleEdit(id) {
-  navigate(`/edit/${id}`);
-}
+  function handleEdit(id) {
+    navigate(`/edit/${id}`);
+  }
 
   return (
-    <section className="pinned-section">
-      <h2>Pinned Notes</h2>
+    <section className="m-5">
+      <h2 className="mb-5 text-[#333]">
+        Pinned Notes
+      </h2>
 
-    <div className="pinned-grid">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
         {pinnedNotes.length === 0 ? (
-          <p>No pinned notes yet</p>
+          <p className="col-span-full">
+            No pinned notes yet
+          </p>
         ) : (
           pinnedNotes.map((note) => (
             <NoteCard
