@@ -1,32 +1,22 @@
 
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+
 import NoteForm from "../NoteForm";
-import  { useNotes } from "../context/NotesContext";
-import { addNote } from "../api";
-
-
+import { addNoteThunk } from "../features/notes/notesSlice";
 
 function NewNote() {
   const navigate = useNavigate();
-  
+  const dispatch = useDispatch();
+
   const [saving, setSaving] = useState(false);
-  const { dispatch } = useNotes();
-
-
 
   async function handleAddNote(noteDetails) {
     try {
       setSaving(true);
 
-      const createdNote = await addNote(noteDetails);
-
-     dispatch({
-       type: "ADD",
-       payload: createdNote,
-    });
-
-
+      await dispatch(addNoteThunk(noteDetails)).unwrap();
 
       navigate("/");
       return true;
@@ -35,6 +25,7 @@ function NewNote() {
       console.error(error);
       alert("Failed to save note");
       return false;
+
     } finally {
       setSaving(false);
     }

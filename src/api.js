@@ -1,25 +1,19 @@
+
 const API_URL = "http://localhost:3001/notes";
 
+// GET - Fetch all notes
 export const getNotes = async () => {
-  try {
-    const res = await fetch(API_URL);
+  const res = await fetch(API_URL);
 
-    if (!res.ok) {
-      throw new Error("Failed to fetch notes");
-    }
-
-    const data = await res.json();
-
-    return data;
-  } catch (error) {
-    throw error;
+  if (!res.ok) {
+    throw new Error("Failed to fetch notes");
   }
+
+  return await res.json();
 };
 
-
-
-// POST - Create Note
-export const createNote = async (note) => {
+// POST - Create a note
+export const addNote = async (note) => {
   const res = await fetch(API_URL, {
     method: "POST",
     headers: {
@@ -35,7 +29,7 @@ export const createNote = async (note) => {
   return await res.json();
 };
 
-// PATCH - Update Note
+// PATCH - Update a note
 export const updateNote = async (id, updates) => {
   const res = await fetch(`${API_URL}/${id}`, {
     method: "PATCH",
@@ -52,7 +46,7 @@ export const updateNote = async (id, updates) => {
   return await res.json();
 };
 
-// DELETE - Delete Note
+// DELETE - Delete a note
 export const deleteNote = async (id) => {
   const res = await fetch(`${API_URL}/${id}`, {
     method: "DELETE",
@@ -64,20 +58,3 @@ export const deleteNote = async (id) => {
 
   return true;
 };
-
-
-export async function addNote(noteDetails) {
-  const response = await fetch("http://localhost:3001/notes", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(noteDetails),
-  });
-
-  if (!response.ok) {
-    throw new Error("Failed to create note");
-  }
-
-  return await response.json();
-}

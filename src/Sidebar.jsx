@@ -1,9 +1,17 @@
 
-import { useNotes } from "./context/NotesContext";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  selectCategoryCounts,
+  setSelectedCategory,
+  selectSelectedCategory,
+} from "./features/notes/filtersSlice";
 
-function Sidebar({ selectedCategory, onCategoryChange }) {
-  const { state } = useNotes();
-  const notes = state.notes;
+function Sidebar() {
+  const dispatch = useDispatch();
+
+  const selectedCategory = useSelector(selectSelectedCategory);
+  const categoryCounts = useSelector(selectCategoryCounts);
+
   const categories = ["All", "Work", "Personal", "Ideas", "Others"];
 
   return (
@@ -14,14 +22,8 @@ function Sidebar({ selectedCategory, onCategoryChange }) {
       </h3>
 
       <ul className="flex flex-wrap gap-2 p-0 md:block md:list-none">
-
         {categories.map((category) => {
-          const count =
-            category === "All"
-              ? (notes || []).length
-              : (notes || []).filter(
-                  (note) => note.category === category
-                ).length;
+          const count = categoryCounts[category] || 0;
 
           return (
             <li
@@ -31,14 +33,13 @@ function Sidebar({ selectedCategory, onCategoryChange }) {
                   ? "bg-[#e9e3ff] font-bold text-[#090418] md:bg-[#e9e3ff]"
                   : ""
               }`}
-              onClick={() => onCategoryChange(category)}
+              onClick={() => dispatch(setSelectedCategory(category))}
             >
               {category}
               <span>{count}</span>
             </li>
           );
         })}
-
       </ul>
     </div>
   );

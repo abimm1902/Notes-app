@@ -1,7 +1,7 @@
 {
   "notes": [
     {
-      "title": "Learn React",
+      "title": "Learn React jfh v fcjnc",
       "content": "Today Topics: Promise,React Router and Hooks concept. djhb j",
       "category": "Work",
       "color": "#c8f2d0",
@@ -14,7 +14,7 @@
       "category": "Ideas",
       "color": "#d9c8ff",
       "id": "HnrD-1JX7RQ",
-      "isPinned": false
+      "isPinned": true
     },
     {
       "title": "abhi M",
@@ -22,29 +22,23 @@
       "category": "Ideas",
       "color": "#d9c8ff",
       "id": "aOnUHZXXT0Q",
-      "isPinned": false
+      "isPinned": true
     },
     {
       "title": "My personal note",
-      "content": "jhc kfn m c",
+      "content": "jhc kfn m c gfcv jhv hjn bnhgb",
       "category": "Personal",
-      "color": "#d9c8ff",
-      "id": "HWlLvI0HoU4"
-    },
-    {
-      "title": "good one",
-      "content": "kj kg ykgm yhlb hb,m",
-      "category": "Others",
-      "color": "#c8f2d0",
-      "id": "Ly65KRRuMBY",
-      "isPinned": false
+      "color": "#fff0a8",
+      "id": "HWlLvI0HoU4",
+      "isPinned": true
     },
     {
       "title": "good idea",
       "content": "vvfbv fgb   fgb dgb dfgb mbn kkkkkkkkkk",
       "category": "Personal",
       "color": "#c8f2d0",
-      "id": "58N7xKP6QK8"
+      "id": "58N7xKP6QK8",
+      "isPinned": false
     },
     {
       "title": "abinaya",
@@ -54,25 +48,83 @@
       "id": "jVR_nvmQ6Qg"
     },
     {
-      "title": "khb lkjn",
-      "content": "hbjlkhb lhjb kjhb",
-      "category": "Work",
-      "color": "#d9c8ff",
-      "id": "T6CKxQAhSCg"
+      "title": "hhhn hb",
+      "content": "tdhb g hggb ygfv nb ttttt",
+      "category": "Personal",
+      "color": "#ffcbd8",
+      "id": "GKi4aa40n8U"
     },
     {
-      "title": "one note",
-      "content": "bjhgv kjhgv kjhgv",
-      "category": "Others",
-      "color": "#d9c8ff",
-      "id": "jxkqF4LMJDY"
-    },
-    {
-      "title": "hhhn",
-      "content": "tdhb g hggb ygfv nb",
+      "title": "hello",
+      "content": "jvn  jhfc kn cvfdc",
       "category": "Personal",
       "color": "#c8f2d0",
-      "id": "GKi4aa40n8U"
+      "id": "Ze6FrNzp7Xc"
+    },
+    {
+      "title": "hii",
+      "content": "jgjhgvfc jhgfc jhgfv mnb",
+      "category": "Work",
+      "color": "#c8f2d0",
+      "id": "3Vqexcn61Xk"
+    },
+    {
+      "title": "Eshu",
+      "content": "dcn kjvc j ckjfc kjdc",
+      "category": "Others",
+      "color": "#d9c8ff",
+      "id": "7zQxiiPa5cM"
+    },
+    {
+      "title": "hjgv",
+      "content": "vb n kljb km",
+      "category": "Personal",
+      "color": "#c8f2d0",
+      "id": "qEjf9YmTeTg"
+    },
+    {
+      "title": "malliiii",
+      "content": "hgfc kjhgv nbv",
+      "category": "Personal",
+      "color": "#d9c8ff",
+      "id": "zXXG0LPU6WY"
+    },
+    {
+      "title": "murugaaaa",
+      "content": "ghloigc nb gfcv jhbgvsdytyikjnbnmbv",
+      "category": "Others",
+      "color": "#ffcbd8",
+      "id": "j0o6UTc28yY"
+    },
+    {
+      "title": "jhgv",
+      "content": "hgc v jhbv kljhb m nvbn",
+      "category": "Personal",
+      "color": "#c8f2d0",
+      "id": "m9R18ffg4-8"
+    },
+    {
+      "title": "ghghghghghhhhhhhhhhhhhhhhh",
+      "content": "hhgv jh mbvcfgxdjk iuygtftc",
+      "category": "Personal",
+      "color": "#ffcbd8",
+      "id": "_r1eBsdsbT0",
+      "isPinned": false
+    },
+    {
+      "title": "hvhgdc",
+      "content": "hc djcn sldcjn c",
+      "category": "Personal",
+      "color": "#c8f2d0",
+      "id": "blLE5x0lL30"
+    },
+    {
+      "title": "hii everyone",
+      "content": "today is good day",
+      "category": "Personal",
+      "color": "#c8f2d0",
+      "id": "BlOvQ1eVpX8",
+      "isPinned": false
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

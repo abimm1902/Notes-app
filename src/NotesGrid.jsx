@@ -16,7 +16,7 @@ function NotesGrid({ notes, onPin, onEdit, onDelete }) {
             No notes found. Try another search or category.
           </p>
         ) : (
-          notes.map((note) => (
+          notes.map((note) => ( 
             <NoteCard
               key={note.id}
               id={note.id}

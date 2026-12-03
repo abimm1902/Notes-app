@@ -2,34 +2,38 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import NoteForm from "../NoteForm";
-import { useNotes } from "../context/NotesContext";
-import { updateNote } from "../api";
+import { useDispatch, useSelector } from "react-redux";
+
+import {
+  selectAllNotes,
+  updateNoteThunk,
+} from "../features/notes/notesSlice";
 
 
 
 function EditNote() {
   const { id } = useParams();
   const navigate = useNavigate();
-  
-  const {state, dispatch} = useNotes();
-  const notes = state.notes;
+  const dispatch = useDispatch();
+
+ 
+  const notes = useSelector(selectAllNotes);
   
   const note = notes.find(
   (item) => String(item.id) === String(id)
   );
   const [saving, setSaving] = useState(false);
   
-  // Update existing note
   async function handleUpdateNote(noteDetails) {
     try {
       setSaving(true);
 
-      const updatedNote = await updateNote(id, noteDetails);
-
-      dispatch({
-         type: "UPDATE",
-         payload: updatedNote,
-      });
+      await dispatch(
+        updateNoteThunk({
+          id,
+          updatedData: noteDetails,
+        })
+      ).unwrap();
 
       navigate(`/note/${id}`);
       return true;
@@ -38,13 +42,16 @@ function EditNote() {
       console.error(error);
       alert("Failed to update note");
       return false;
+
     } finally {
       setSaving(false);
     }
   }
+
   if (!note) {
-  return <p>Note not found</p>;
-}
+    return <p>Note not found</p>;
+  }
+
 
   return (
     <div className="edit-note-page">

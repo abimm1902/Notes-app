@@ -1,12 +1,18 @@
 
 import { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { deleteNote } from "../api";
-import { useNotes } from "../context/NotesContext";
+import { useDispatch, useSelector } from "react-redux";
+
+import {
+  selectAllNotes,
+  deleteNoteThunk,
+} from "../features/notes/notesSlice";
 
 function NoteDetail() {
-  const { state, dispatch } = useNotes();
-  const notes = state.notes;
+  const dispatch = useDispatch();
+
+  // Get notes from Redux
+  const notes = useSelector(selectAllNotes);
 
   const { id } = useParams();
   const navigate = useNavigate();
@@ -27,12 +33,7 @@ function NoteDetail() {
     try {
       setDeleting(true);
 
-      await deleteNote(id);
-
-      dispatch({
-        type: "DELETE",
-        payload: id,
-      });
+      await dispatch(deleteNoteThunk(id)).unwrap();
 
       navigate("/");
     } catch (error) {
@@ -50,10 +51,7 @@ function NoteDetail() {
           Note not found
         </h2>
 
-        <Link
-          to="/"
-          className="text-blue-600 underline"
-        >
+        <Link to="/" className="text-blue-600 underline">
           Back to Home
         </Link>
       </div>

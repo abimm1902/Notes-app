@@ -1,40 +1,52 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
 import Sidebar from "../Sidebar";
 import NotesGrid from "../NotesGrid";
 import PinnedNotes from "../PinnedNotes";
-import { useNotes } from "../context/NotesContext";
-import { useNavigate } from "react-router-dom";
-import { updateNote, deleteNote } from "../api";
+
 import useDebounce from "../hooks/useDebounce";
+import {
+  fetchNotes,
+  selectAllNotes,
+  selectPinnedNotes,
+  togglePinThunk,
+  deleteNoteThunk,
+} from "../features/notes/notesSlice";
+
+import {
+  setSelectedCategory,
+  setSearchText,
+  selectSelectedCategory,
+  selectFilteredNotes,
+} from "../features/notes/filtersSlice";
 
 function Home() {
-  const { state, dispatch } = useNotes();
-  const notes = state.notes;
-
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [searchText, setSearchText] = useState("");
-
-  const debouncedSearchText = useDebounce(searchText, 400);
-
-  const filteredNotes = notes.filter((note) => {
-    const matchesCategory =
-      selectedCategory === "All" ||
-      note.category === selectedCategory;
-
-    const matchesSearch =
-      note.title
-        .toLowerCase()
-        .includes(debouncedSearchText.toLowerCase()) ||
-      note.content
-        .toLowerCase()
-        .includes(debouncedSearchText.toLowerCase());
-
-    return matchesCategory && matchesSearch;
-  });
-
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
+  // Read notes from Redux
+  const notes = useSelector(selectAllNotes);
+
+  // Read filters from Redux
+  const selectedCategory = useSelector(selectSelectedCategory);
+  const filteredNotes = useSelector(selectFilteredNotes);
+
+  // Local input state
+  const [searchInput, setSearchInput] = useState("");
+
+  // Debounce search input
+  const debouncedSearchText = useDebounce(searchInput, 400);
+
+  // Update Redux search text after debounce
+  useEffect(() => {
+    dispatch(setSearchText(debouncedSearchText));
+  }, [debouncedSearchText, dispatch]);
+
+
+  // Pin / Unpin
   async function handlePin(id) {
     const note = notes.find(
       (item) => String(item.id) === String(id)
@@ -43,55 +55,54 @@ function Home() {
     if (!note) return;
 
     try {
-      const updatedNote = await updateNote(id, {
-        isPinned: !note.isPinned,
-      });
-
-      dispatch({
-        type: "UPDATE",
-        payload: updatedNote,
-      });
+      await dispatch(
+        togglePinThunk({
+          id,
+          isPinned: !note.isPinned,
+        })
+      ).unwrap();
     } catch (error) {
       console.error(error);
       alert("Failed to update pin");
     }
   }
 
+  // Delete
   async function handleDelete(id) {
     try {
-      await deleteNote(id);
-
-      dispatch({
-        type: "DELETE",
-        payload: id,
-      });
+      await dispatch(deleteNoteThunk(id)).unwrap();
     } catch (error) {
       console.error(error);
       alert("Failed to delete note");
     }
   }
 
+  // Edit
   function handleEdit(id) {
     navigate(`/edit/${id}`);
   }
 
   return (
     <div className="flex min-h-[calc(100vh-100px)] w-full flex-col gap-[15px] md:flex-row md:items-stretch md:gap-[25px]">
-      <Sidebar
-        selectedCategory={selectedCategory}
-        onCategoryChange={setSelectedCategory}
-      />
+
+      <Sidebar />
 
       <main className="min-w-0 w-full flex-1 p-[5px] md:p-[10px]">
+
         <input
           type="text"
           placeholder="Search notes..."
-          value={searchText}
-          onChange={(e) => setSearchText(e.target.value)}
+          value={searchInput}
+          onChange={(e) => setSearchInput(e.target.value)}
           className="mb-5 box-border w-full max-w-[400px] rounded-lg border border-[#ddd] p-3"
         />
 
-        <PinnedNotes />
+        <PinnedNotes
+          notes={notes.filter((note) => note.isPinned)}
+          onPin={handlePin}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+        />
 
         <NotesGrid
           notes={filteredNotes}
@@ -99,6 +110,7 @@ function Home() {
           onEdit={handleEdit}
           onDelete={handleDelete}
         />
+
       </main>
     </div>
   );

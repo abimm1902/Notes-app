@@ -1,6 +1,6 @@
-
 import { useState, useEffect, useRef } from "react";
-import { useNotes } from "./context/NotesContext";
+import { useSelector } from "react-redux";
+import { selectAllNotes } from "./features/notes/notesSlice";
 import { useBlocker } from "react-router-dom";
 
 function NoteForm(props) {
@@ -13,8 +13,7 @@ function NoteForm(props) {
 
   const isSavingRef = useRef(false);
 
-  const { state } = useNotes();
-  const notes = state.notes;
+  const notes = useSelector(selectAllNotes);
 
   const initialForm = {
     title: props.editingNote?.title || "",
@@ -23,16 +22,15 @@ function NoteForm(props) {
     color: props.editingNote?.color || "#d9c8ff",
   };
 
-  const hasUnsavedChanges =
-    props.editingNote &&
-    !isSaved &&
-    (
-      title !== initialForm.title ||
-      content !== initialForm.content ||
-      category !== initialForm.category ||
-      color !== initialForm.color
-    );
-
+ const hasUnsavedChanges =
+  !isSaved &&
+  (
+    title.trim() !== initialForm.title ||
+    content.trim() !== initialForm.content ||
+    category !== initialForm.category ||
+    color !== initialForm.color
+  );
+  
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) =>
       Boolean(hasUnsavedChanges) &&
@@ -118,12 +116,14 @@ function NoteForm(props) {
     let success;
 
     try {
-      if (props.editingNote) {
-        isSavingRef.current = true;
-        success = await props.onUpdateNote(noteDetails);
-      } else {
-        success = await props.onAddNote(noteDetails);
-      }
+ // Prevent navigation blocker during save
+isSavingRef.current = true;
+
+if (props.editingNote) {
+  success = await props.onUpdateNote(noteDetails);
+} else {
+  success = await props.onAddNote(noteDetails);
+}
 
       if (success === false) {
         isSavingRef.current = false;
