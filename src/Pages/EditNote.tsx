@@ -1,30 +1,35 @@
 
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+
 import NoteForm from "../NoteForm";
-import { useDispatch, useSelector } from "react-redux";
 
 import {
   selectAllNotes,
   updateNoteThunk,
 } from "../features/notes/notesSlice";
 
-
+import { useAppDispatch, useAppSelector } from "../store/hooks";
+import type { NoteFormValues } from "../types/note";
 
 function EditNote() {
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
- 
-  const notes = useSelector(selectAllNotes);
-  
+  const notes = useAppSelector(selectAllNotes);
+
   const note = notes.find(
-  (item) => String(item.id) === String(id)
+    (item) => item.id === id
   );
-  const [saving, setSaving] = useState(false);
-  
-  async function handleUpdateNote(noteDetails) {
+
+  const [saving, setSaving] = useState<boolean>(false);
+
+  async function handleUpdateNote(
+    noteDetails: NoteFormValues
+  ): Promise<boolean> {
+    if (!id) return false;
+
     try {
       setSaving(true);
 
@@ -51,7 +56,6 @@ function EditNote() {
   if (!note) {
     return <p>Note not found</p>;
   }
-
 
   return (
     <div className="edit-note-page">

@@ -1,7 +1,20 @@
 
 import NoteCard from "./NoteCard";
+import type { Note } from "./types/note";
 
-function NotesGrid({ notes, onPin, onEdit, onDelete }) {
+interface NotesGridProps {
+  notes: Note[];
+  onPin: (id: string) => void | Promise<void>;
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void | Promise<void>;
+}
+
+function NotesGrid({
+  notes,
+  onPin,
+  onEdit,
+  onDelete,
+}: NotesGridProps) {
   return (
     <section className="m-5">
 
@@ -16,16 +29,16 @@ function NotesGrid({ notes, onPin, onEdit, onDelete }) {
             No notes found. Try another search or category.
           </p>
         ) : (
-          notes.map((note) => ( 
+          notes.map((note) => (
             <NoteCard
               key={note.id}
               id={note.id}
               title={note.title}
               content={note.content}
               category={note.category}
-              date={note.date}
+              date={note.createdAt}
               color={note.color}
-              isPinned={note.isPinned}
+              isPinned={note.pinned}
               onPin={onPin}
               onEdit={onEdit}
               onDelete={onDelete}

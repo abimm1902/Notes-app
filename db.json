@@ -6,23 +6,17 @@
       "category": "Work",
       "color": "#c8f2d0",
       "id": "On4tIDMK1xE",
-      "isPinned": true
+      "isPinned": true,
+      "pinned": true
     },
     {
-      "title": "My Idea ngv",
+      "title": "My Idea ngv fv",
       "content": "dkcj ;kc  jhfc  j kj vb",
       "category": "Ideas",
-      "color": "#d9c8ff",
+      "color": "#c8f2d0",
       "id": "HnrD-1JX7RQ",
-      "isPinned": true
-    },
-    {
-      "title": "abhi M",
-      "content": "kjsx  kdc  jhfc id b fkj.hhhhhh",
-      "category": "Ideas",
-      "color": "#d9c8ff",
-      "id": "aOnUHZXXT0Q",
-      "isPinned": true
+      "isPinned": true,
+      "pinned": true
     },
     {
       "title": "My personal note",
@@ -30,7 +24,8 @@
       "category": "Personal",
       "color": "#fff0a8",
       "id": "HWlLvI0HoU4",
-      "isPinned": true
+      "isPinned": true,
+      "pinned": true
     },
     {
       "title": "good idea",
@@ -45,7 +40,8 @@
       "content": "lkj kjn lkn lkm",
       "category": "Personal",
       "color": "#ffcbd8",
-      "id": "jVR_nvmQ6Qg"
+      "id": "jVR_nvmQ6Qg",
+      "pinned": true
     },
     {
       "title": "hhhn hb",
@@ -101,14 +97,7 @@
       "content": "hgc v jhbv kljhb m nvbn",
       "category": "Personal",
       "color": "#c8f2d0",
-      "id": "m9R18ffg4-8"
-    },
-    {
-      "title": "ghghghghghhhhhhhhhhhhhhhhh",
-      "content": "hhgv jh mbvcfgxdjk iuygtftc",
-      "category": "Personal",
-      "color": "#ffcbd8",
-      "id": "_r1eBsdsbT0",
+      "id": "m9R18ffg4-8",
       "isPinned": false
     },
     {
@@ -125,6 +114,22 @@
       "color": "#c8f2d0",
       "id": "BlOvQ1eVpX8",
       "isPinned": false
+    },
+    {
+      "title": "hello hfgdf",
+      "content": "uhc jkfv  kjhfr",
+      "category": "Others",
+      "color": "#ffcbd8",
+      "id": "m6N9g0Mf-fc"
+    },
+    {
+      "title": "dfvdfv",
+      "content": "kljnb lkjhb",
+      "category": "Personal",
+      "color": "#d9c8ff",
+      "pinned": false,
+      "createdAt": "2026-12-03T12:29:47.889Z",
+      "id": "EKndBNwBTKM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

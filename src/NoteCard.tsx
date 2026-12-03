@@ -1,5 +1,19 @@
 
 import { Link } from "react-router-dom";
+import type { NoteCategory, NoteColor } from "./types/note";
+
+interface NoteCardProps {
+  id: string;
+  title: string;
+  content: string;
+  category: NoteCategory;
+  date: string;
+  color: NoteColor;
+  isPinned: boolean;
+  onPin: (id: string) => void | Promise<void>;
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void | Promise<void>;
+}
 
 function NoteCard({
   id,
@@ -12,7 +26,7 @@ function NoteCard({
   onPin,
   onEdit,
   onDelete,
-}) {
+}: NoteCardProps) {
   return (
     <div
       className="flex min-h-[180px] flex-col justify-between rounded-xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.08)]"

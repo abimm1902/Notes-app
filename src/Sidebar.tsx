@@ -1,18 +1,29 @@
 
-import { useSelector, useDispatch } from "react-redux";
 import {
   selectCategoryCounts,
   setSelectedCategory,
   selectSelectedCategory,
 } from "./features/notes/filtersSlice";
 
+import { useAppDispatch, useAppSelector } from "./store/hooks";
+import type { NoteCategory } from "./types/note";
+
+// "All" is an additional filter option
+type CategoryFilter = "All" | NoteCategory;
+
 function Sidebar() {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
-  const selectedCategory = useSelector(selectSelectedCategory);
-  const categoryCounts = useSelector(selectCategoryCounts);
+  const selectedCategory = useAppSelector(selectSelectedCategory);
+  const categoryCounts = useAppSelector(selectCategoryCounts);
 
-  const categories = ["All", "Work", "Personal", "Ideas", "Others"];
+  const categories: CategoryFilter[] = [
+    "All",
+    "Work",
+    "Personal",
+    "Ideas",
+    "Others",
+  ];
 
   return (
     <div className="w-full min-h-auto shrink-0 bg-[#03010a] px-6 py-5 md:w-[240px] md:min-w-[240px] md:min-h-[calc(100vh-60px)] md:p-[25px]">

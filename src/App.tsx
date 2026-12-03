@@ -1,7 +1,6 @@
 
 import { useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
 
 import Header from "./Header";
 
@@ -13,11 +12,12 @@ import PinnedNotesPage from "./Pages/PinnedNotesPage";
 import NotFound from "./Pages/NotFound";
 
 import { fetchNotes } from "./features/notes/notesSlice";
+import { useAppDispatch, useAppSelector } from "./store/hooks";
 
 function App() {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
-  const { status, error } = useSelector(
+  const { status, error } = useAppSelector(
     (state) => state.notes
   );
 
@@ -31,7 +31,6 @@ function App() {
 
       <div className="flex min-h-[calc(100vh-60px)] w-full flex-col">
         <main className="min-w-0 w-full flex-1 overflow-x-hidden p-3 md:p-5">
-
           {status === "loading" ? (
             <p className="p-5 text-center text-gray-600">
               Loading notes...
@@ -51,7 +50,6 @@ function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           )}
-
         </main>
       </div>
     </div>

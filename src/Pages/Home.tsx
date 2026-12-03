@@ -1,6 +1,5 @@
 
 import { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import Sidebar from "../Sidebar";
@@ -8,34 +7,32 @@ import NotesGrid from "../NotesGrid";
 import PinnedNotes from "../PinnedNotes";
 
 import useDebounce from "../hooks/useDebounce";
+
 import {
-  fetchNotes,
   selectAllNotes,
-  selectPinnedNotes,
   togglePinThunk,
   deleteNoteThunk,
 } from "../features/notes/notesSlice";
 
 import {
-  setSelectedCategory,
   setSearchText,
-  selectSelectedCategory,
   selectFilteredNotes,
 } from "../features/notes/filtersSlice";
 
+import { useAppDispatch, useAppSelector } from "../store/hooks";
+
 function Home() {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
   // Read notes from Redux
-  const notes = useSelector(selectAllNotes);
+  const notes = useAppSelector(selectAllNotes);
 
   // Read filters from Redux
-  const selectedCategory = useSelector(selectSelectedCategory);
-  const filteredNotes = useSelector(selectFilteredNotes);
+  const filteredNotes = useAppSelector(selectFilteredNotes);
 
   // Local input state
-  const [searchInput, setSearchInput] = useState("");
+  const [searchInput, setSearchInput] = useState<string>("");
 
   // Debounce search input
   const debouncedSearchText = useDebounce(searchInput, 400);
@@ -45,12 +42,9 @@ function Home() {
     dispatch(setSearchText(debouncedSearchText));
   }, [debouncedSearchText, dispatch]);
 
-
   // Pin / Unpin
-  async function handlePin(id) {
-    const note = notes.find(
-      (item) => String(item.id) === String(id)
-    );
+  async function handlePin(id: string): Promise<void> {
+    const note = notes.find((item) => item.id === id);
 
     if (!note) return;
 
@@ -58,7 +52,7 @@ function Home() {
       await dispatch(
         togglePinThunk({
           id,
-          isPinned: !note.isPinned,
+          isPinned: !note.pinned,
         })
       ).unwrap();
     } catch (error) {
@@ -68,7 +62,7 @@ function Home() {
   }
 
   // Delete
-  async function handleDelete(id) {
+  async function handleDelete(id: string): Promise<void> {
     try {
       await dispatch(deleteNoteThunk(id)).unwrap();
     } catch (error) {
@@ -78,17 +72,15 @@ function Home() {
   }
 
   // Edit
-  function handleEdit(id) {
+  function handleEdit(id: string): void {
     navigate(`/edit/${id}`);
   }
 
   return (
     <div className="flex min-h-[calc(100vh-100px)] w-full flex-col gap-[15px] md:flex-row md:items-stretch md:gap-[25px]">
-
       <Sidebar />
 
       <main className="min-w-0 w-full flex-1 p-[5px] md:p-[10px]">
-
         <input
           type="text"
           placeholder="Search notes..."
@@ -98,7 +90,7 @@ function Home() {
         />
 
         <PinnedNotes
-          notes={notes.filter((note) => note.isPinned)}
+          notes={notes.filter((note) => note.pinned)}
           onPin={handlePin}
           onEdit={handleEdit}
           onDelete={handleDelete}
@@ -110,7 +102,6 @@ function Home() {
           onEdit={handleEdit}
           onDelete={handleDelete}
         />
-
       </main>
     </div>
   );

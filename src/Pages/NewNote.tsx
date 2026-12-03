@@ -1,18 +1,22 @@
 
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useDispatch } from "react-redux";
 
 import NoteForm from "../NoteForm";
 import { addNoteThunk } from "../features/notes/notesSlice";
 
+import { useAppDispatch } from "../store/hooks";
+import type { NoteFormValues } from "../types/note";
+
 function NewNote() {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
-  const [saving, setSaving] = useState(false);
+  const [saving, setSaving] = useState<boolean>(false);
 
-  async function handleAddNote(noteDetails) {
+  async function handleAddNote(
+    noteDetails: NoteFormValues
+  ): Promise<boolean> {
     try {
       setSaving(true);
 

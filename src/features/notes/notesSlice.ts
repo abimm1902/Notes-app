@@ -1,5 +1,8 @@
 
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import {
+  createSlice,
+  createAsyncThunk,
+} from "@reduxjs/toolkit";
 
 import {
   getNotes,
@@ -8,8 +11,36 @@ import {
   deleteNote,
 } from "../../api";
 
+import type { Note, NoteFormValues } from "../../types/note";
+import type { RootState } from "../../store/store";
+
+// STATE INTERFACE
+interface NotesState {
+  items: Note[];
+  status: "idle" | "loading" | "succeeded" | "failed";
+  error: string | null;
+}
+
+// THUNK ARGUMENT TYPES
+interface UpdateNoteArgs {
+  id: string;
+  updatedData: Partial<Note>;
+}
+
+interface TogglePinArgs {
+  id: string;
+  isPinned: boolean;
+}
+
+// INITIAL STATE
+const initialState: NotesState = {
+  items: [],
+  status: "idle",
+  error: null,
+};
+
 // FETCH NOTES
-export const fetchNotes = createAsyncThunk(
+export const fetchNotes = createAsyncThunk<Note[]>(
   "notes/fetchNotes",
   async () => {
     return await getNotes();
@@ -17,7 +48,7 @@ export const fetchNotes = createAsyncThunk(
 );
 
 // ADD NOTE
-export const addNoteThunk = createAsyncThunk(
+export const addNoteThunk = createAsyncThunk<Note, NoteFormValues>(
   "notes/addNote",
   async (note) => {
     return await addNote(note);
@@ -25,15 +56,21 @@ export const addNoteThunk = createAsyncThunk(
 );
 
 // UPDATE NOTE
-export const updateNoteThunk = createAsyncThunk(
+export const updateNoteThunk = createAsyncThunk<
+  Note,
+  UpdateNoteArgs
+>(
   "notes/updateNote",
   async ({ id, updatedData }) => {
-    return await updateNote(id, updatedData);
+    return await updateNote({
+      id,
+      changes: updatedData,
+    });
   }
 );
 
 // DELETE NOTE
-export const deleteNoteThunk = createAsyncThunk(
+export const deleteNoteThunk = createAsyncThunk<string, string>(
   "notes/deleteNote",
   async (id) => {
     await deleteNote(id);
@@ -42,27 +79,31 @@ export const deleteNoteThunk = createAsyncThunk(
 );
 
 // TOGGLE PIN
-export const togglePinThunk = createAsyncThunk(
+export const togglePinThunk = createAsyncThunk<
+  Note,
+  TogglePinArgs
+>(
   "notes/togglePin",
   async ({ id, isPinned }) => {
-    return await updateNote(id, { isPinned });
+    return await updateNote({
+      id,
+      changes: { pinned: isPinned },
+    });
   }
 );
 
+// CREATE SLICE
 const notesSlice = createSlice({
   name: "notes",
-
-  initialState: {
-    items: [],
-    status: "idle",
-    error: null,
+  initialState,
+  reducers: {
+    clearNotesError: (state) => {
+      state.error = null;
+    },
   },
-
-  reducers: {},
 
   extraReducers: (builder) => {
     builder
-
       // FETCH
       .addCase(fetchNotes.pending, (state) => {
         state.status = "loading";
@@ -74,7 +115,7 @@ const notesSlice = createSlice({
       })
       .addCase(fetchNotes.rejected, (state, action) => {
         state.status = "failed";
-        state.error = action.error.message;
+        state.error = action.error.message ?? "Failed to fetch notes";
       })
 
       // ADD
@@ -85,7 +126,7 @@ const notesSlice = createSlice({
         state.items.push(action.payload);
       })
       .addCase(addNoteThunk.rejected, (state, action) => {
-        state.error = action.error.message;
+        state.error = action.error.message ?? "Failed to add note";
       })
 
       // UPDATE
@@ -94,7 +135,7 @@ const notesSlice = createSlice({
       })
       .addCase(updateNoteThunk.fulfilled, (state, action) => {
         const index = state.items.findIndex(
-          (note) => String(note.id) === String(action.payload.id)
+          (note) => note.id === action.payload.id
         );
 
         if (index !== -1) {
@@ -102,7 +143,7 @@ const notesSlice = createSlice({
         }
       })
       .addCase(updateNoteThunk.rejected, (state, action) => {
-        state.error = action.error.message;
+        state.error = action.error.message ?? "Failed to update note";
       })
 
       // DELETE
@@ -111,11 +152,11 @@ const notesSlice = createSlice({
       })
       .addCase(deleteNoteThunk.fulfilled, (state, action) => {
         state.items = state.items.filter(
-          (note) => String(note.id) !== String(action.payload)
+          (note) => note.id !== action.payload
         );
       })
       .addCase(deleteNoteThunk.rejected, (state, action) => {
-        state.error = action.error.message;
+        state.error = action.error.message ?? "Failed to delete note";
       })
 
       // TOGGLE PIN
@@ -124,7 +165,7 @@ const notesSlice = createSlice({
       })
       .addCase(togglePinThunk.fulfilled, (state, action) => {
         const index = state.items.findIndex(
-          (note) => String(note.id) === String(action.payload.id)
+          (note) => note.id === action.payload.id
         );
 
         if (index !== -1) {
@@ -132,15 +173,18 @@ const notesSlice = createSlice({
         }
       })
       .addCase(togglePinThunk.rejected, (state, action) => {
-        state.error = action.error.message;
+        state.error = action.error.message ?? "Failed to toggle pin";
       });
   },
 });
 
+export const { clearNotesError } = notesSlice.actions;
+
 export default notesSlice.reducer;
 
 // SELECTORS
-export const selectAllNotes = (state) => state.notes.items;
+export const selectAllNotes = (state: RootState): Note[] =>
+  state.notes.items;
 
-export const selectPinnedNotes = (state) =>
-  state.notes.items.filter((note) => note.isPinned);
+export const selectPinnedNotes = (state: RootState): Note[] =>
+  state.notes.items.filter((note) => note.pinned);

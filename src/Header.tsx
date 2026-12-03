@@ -1,15 +1,12 @@
 
 import { NavLink, Link } from "react-router-dom";
 
-
 function Header() {
   return (
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ddd] bg-white px-4 py-[15px] md:px-[30px]">
-
       <h2 className="m-0">Notes App</h2>
 
       <nav className="flex items-center gap-5">
-
         <NavLink
           to="/"
           className={({ isActive }) =>
@@ -39,9 +36,7 @@ function Header() {
         >
           + New Note
         </Link>
-
       </nav>
-
     </header>
   );
 }

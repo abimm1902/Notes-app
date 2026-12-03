@@ -1,9 +1,22 @@
 
 import NoteCard from "./NoteCard";
+import type { Note } from "./types/note";
 
-function PinnedNotes({ notes = [], onPin, onEdit, onDelete }) {
+interface PinnedNotesProps {
+  notes?: Note[];
+  onPin: (id: string) => void | Promise<void>;
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void | Promise<void>;
+}
+
+function PinnedNotes({
+  notes = [],
+  onPin,
+  onEdit,
+  onDelete,
+}: PinnedNotesProps) {
   const pinnedNotes = notes.filter(
-    (note) => note.isPinned
+    (note) => note.pinned
   );
 
   return (
@@ -25,9 +38,9 @@ function PinnedNotes({ notes = [], onPin, onEdit, onDelete }) {
               title={note.title}
               content={note.content}
               category={note.category}
-              date={note.date}
+              date={note.createdAt}
               color={note.color}
-              isPinned={note.isPinned}
+              isPinned={note.pinned}
               onPin={onPin}
               onDelete={onDelete}
               onEdit={onEdit}

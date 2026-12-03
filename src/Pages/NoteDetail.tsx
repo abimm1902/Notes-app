@@ -1,34 +1,35 @@
 
 import { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
 
 import {
   selectAllNotes,
   deleteNoteThunk,
 } from "../features/notes/notesSlice";
 
+import { useAppDispatch, useAppSelector } from "../store/hooks";
+
 function NoteDetail() {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   // Get notes from Redux
-  const notes = useSelector(selectAllNotes);
+  const notes = useAppSelector(selectAllNotes);
 
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
   const note = notes.find(
-    (item) => String(item.id) === String(id)
+    (item) => item.id === id
   );
 
-  const [deleting, setDeleting] = useState(false);
+  const [deleting, setDeleting] = useState<boolean>(false);
 
-  async function handleDelete() {
+  async function handleDelete(): Promise<void> {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this note?"
     );
 
-    if (!confirmDelete) return;
+    if (!confirmDelete || !id) return;
 
     try {
       setDeleting(true);
@@ -76,11 +77,11 @@ function NoteDetail() {
       </p>
 
       <p className="mb-3 text-sm text-gray-700">
-        **Date:** {note.date}
+        **Date:** {note.createdAt}
       </p>
 
       <p className="mb-6 text-sm text-gray-700">
-        **Status:** {note.isPinned ? "Pinned" : "Not Pinned"}
+        **Status:** {note.pinned ? "Pinned" : "Not Pinned"}
       </p>
 
       <div className="flex flex-wrap gap-3">

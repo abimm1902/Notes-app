@@ -1,36 +1,70 @@
+
 import { useState, useEffect, useRef } from "react";
-import { useSelector } from "react-redux";
-import { selectAllNotes } from "./features/notes/notesSlice";
 import { useBlocker } from "react-router-dom";
 
-function NoteForm(props) {
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
-  const [category, setCategory] = useState("");
-  const [color, setColor] = useState("#d9c8ff");
-  const [errors, setErrors] = useState({});
-  const [isSaved, setIsSaved] = useState(false);
+import {
+  selectAllNotes,
+} from "./features/notes/notesSlice";
 
-  const isSavingRef = useRef(false);
+import { useAppSelector } from "./store/hooks";
 
-  const notes = useSelector(selectAllNotes);
+import type {
+  Note,
+  NoteCategory,
+  NoteColor,
+  NoteFormValues,
+} from "./types/note";
 
-  const initialForm = {
+// FORM PROPS
+interface NoteFormProps {
+  editingNote?: Note;
+  onAddNote?: (note: NoteFormValues) => Promise<boolean>;
+  onUpdateNote?: (note: NoteFormValues) => Promise<boolean>;
+  saving: boolean;
+  onCancelEdit?: () => void;
+}
+
+// FORM DATA BEFORE VALIDATION
+interface NoteDraft {
+  title: string;
+  content: string;
+  category: NoteCategory | "";
+  color: NoteColor;
+}
+
+// VALIDATION ERROR TYPES
+type FormErrors = Partial<
+  Record<keyof NoteDraft, string>
+>;
+
+function NoteForm(props: NoteFormProps) {
+  const [title, setTitle] = useState<string>("");
+  const [content, setContent] = useState<string>("");
+  const [category, setCategory] = useState<NoteCategory | "">("");
+  const [color, setColor] = useState<NoteColor>("#d9c8ff");
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [isSaved, setIsSaved] = useState<boolean>(false);
+
+  const isSavingRef = useRef<boolean>(false);
+
+  const notes = useAppSelector(selectAllNotes);
+
+  const initialForm: NoteDraft = {
     title: props.editingNote?.title || "",
     content: props.editingNote?.content || "",
     category: props.editingNote?.category || "",
     color: props.editingNote?.color || "#d9c8ff",
   };
 
- const hasUnsavedChanges =
-  !isSaved &&
-  (
-    title.trim() !== initialForm.title ||
-    content.trim() !== initialForm.content ||
-    category !== initialForm.category ||
-    color !== initialForm.color
-  );
-  
+  const hasUnsavedChanges =
+    !isSaved &&
+    (
+      title.trim() !== initialForm.title ||
+      content.trim() !== initialForm.content ||
+      category !== initialForm.category ||
+      color !== initialForm.color
+    );
+
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) =>
       Boolean(hasUnsavedChanges) &&
@@ -38,8 +72,9 @@ function NoteForm(props) {
       currentLocation.pathname !== nextLocation.pathname
   );
 
-  function validate(form) {
-    const newErrors = {};
+  // VALIDATION
+  function validate(form: NoteDraft): FormErrors {
+    const newErrors: FormErrors = {};
 
     if (!form.title.trim()) {
       newErrors.title = "Title is required";
@@ -67,7 +102,7 @@ function NoteForm(props) {
       return (
         note.title.trim().toLowerCase() ===
           form.title.trim().toLowerCase() &&
-        String(note.id) !== String(props.editingNote?.id)
+        note.id !== props.editingNote?.id
       );
     });
 
@@ -78,6 +113,7 @@ function NoteForm(props) {
     return newErrors;
   }
 
+  // LOAD EXISTING NOTE
   useEffect(() => {
     if (props.editingNote) {
       setTitle(props.editingNote.title);
@@ -87,6 +123,7 @@ function NoteForm(props) {
     }
   }, [props.editingNote]);
 
+  // RESET FORM FOR NEW NOTE
   useEffect(() => {
     if (!props.editingNote) {
       setTitle("");
@@ -96,34 +133,48 @@ function NoteForm(props) {
     }
   }, [props.editingNote]);
 
-  const handleSubmit = async (e) => {
+  // FORM SUBMIT
+  async function handleSubmit(
+    e: React.FormEvent<HTMLFormElement>
+  ): Promise<void> {
     e.preventDefault();
 
-    const noteDetails = {
+    const formData: NoteDraft = {
       title: title.trim(),
       content: content.trim(),
       category,
       color,
     };
 
-    const validationErrors = validate(noteDetails);
+    const validationErrors = validate(formData);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
       return;
     }
 
-    let success;
+    if (!category) {
+      return;
+    }
+
+    const noteDetails: NoteFormValues = {
+      ...formData,
+      category,
+    };
+
+    let success: boolean;
 
     try {
- // Prevent navigation blocker during save
-isSavingRef.current = true;
+      // Prevent navigation blocker during save
+      isSavingRef.current = true;
 
-if (props.editingNote) {
-  success = await props.onUpdateNote(noteDetails);
-} else {
-  success = await props.onAddNote(noteDetails);
-}
+      if (props.editingNote) {
+        if (!props.onUpdateNote) return;
+        success = await props.onUpdateNote(noteDetails);
+      } else {
+        if (!props.onAddNote) return;
+        success = await props.onAddNote(noteDetails);
+      }
 
       if (success === false) {
         isSavingRef.current = false;
@@ -148,16 +199,18 @@ if (props.editingNote) {
       isSavingRef.current = false;
       console.error("Failed to save note:", error);
     }
-  };
+  }
 
-  const inputClass = (field) =>
+  // INPUT STYLING
+  const inputClass = (field: keyof NoteDraft): string =>
     `mb-[15px] box-border w-full rounded-lg border p-3 text-sm ${
       errors[field] ? "border-red-500" : "border-[#ddd]"
     }`;
 
   const errorClass = "mt-1 mb-2 text-[13px] text-red-500";
 
-  const colors = [
+  // AVAILABLE COLORS
+  const colors: { value: NoteColor; name: string }[] = [
     { value: "#d9c8ff", name: "Purple" },
     { value: "#fff0a8", name: "Yellow" },
     { value: "#c8f2d0", name: "Green" },
@@ -211,7 +264,7 @@ if (props.editingNote) {
       {/* Content */}
       <textarea
         placeholder="Write your note here..."
-        rows="4"
+        rows={4}
         value={content}
         className={inputClass("content")}
         onChange={(e) => {
@@ -243,7 +296,7 @@ if (props.editingNote) {
         value={category}
         className={inputClass("category")}
         onChange={(e) => {
-          setCategory(e.target.value);
+          setCategory(e.target.value as NoteCategory | "");
 
           if (errors.category) {
             setErrors((prev) => ({ ...prev, category: "" }));
