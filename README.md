@@ -146,8 +146,8 @@ Use a persistent database and a secured API for real user data.
 ### Deploy the frontend on Vercel
 
 1. Import the same repository in Vercel. Set **Root Directory** to
-   `frontend`, **Framework Preset** to Vite, **Build Command** to
-   `npm run build`, and **Output Directory** to `dist`.
+   `frontend` and **Framework Preset** to Vite. `frontend/vercel.json` sets
+   the install command, build command, and output directory.
 2. Add the environment variable `VITE_API_URL` with the full API endpoint,
    for example `https://YOUR-API.onrender.com/notes`.
 3. Deploy (or redeploy after setting the variable).
