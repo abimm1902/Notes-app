@@ -54,28 +54,16 @@ A simple and responsive Notes Management Application built using React and TypeS
 ## Project Structure
 
 ```text
-src/
-├── features/
-│   └── notes/
-│       ├── filtersSlice.ts
-│       └── notesSlice.ts
-├── hooks/
-│   └── useDebounce.ts
-├── Pages/
-│   ├── Home.tsx
-│   ├── NewNote.tsx
-│   ├── EditNote.tsx
-│   ├── NoteDetail.tsx
-│   ├── PinnedNotesPage.tsx
-│   └── NotFound.tsx
-├── store/
-│   ├── hooks.ts
-│   └── store.ts
-├── types/
-│   └── note.ts
-├── api.ts
-├── App.tsx
-└── main.tsx
+/frontend/
+├── public/
+├── src/
+├── package.json
+├── package-lock.json
+└── vite.config.ts
+/backend/
+├── db.json
+├── package.json
+└── server.js
 ```
 
 ## Installation and Setup
@@ -92,31 +80,37 @@ git clone YOUR_GITHUB_REPOSITORY_URL
 cd NotesApp
 ```
 
-### 3. Install dependencies
+### 3. Install frontend dependencies
 
 ```bash
+cd frontend
 npm install
 ```
 
-### 4. Configure environment variables
+### 4. Configure frontend environment variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in `frontend/`:
 
 ```env
 VITE_API_URL=http://localhost:3001/notes
 ```
 
-### 5. Start the JSON Server
+### 5. Start the backend
+
+In a separate terminal, from the project root, run:
 
 ```bash
-npx json-server@0.17.4 --watch db.json --port 3001
+cd backend
+npm install
+npm start
 ```
 
-### 6. Start the React application
+### 6. Start the frontend
 
-Open another terminal and run:
+In a second terminal, from the project root, run:
 
 ```bash
+cd frontend
 npm run dev
 ```
 
@@ -125,26 +119,23 @@ Open the local URL displayed in the terminal.
 ## Build for Production
 
 ```bash
+cd frontend
 npm run build
 ```
 
-The production build will be generated in the `dist` folder.
+The production build will be generated in `frontend/dist`.
 
 ## Deploying
 
-This app is a frontend only; notes are served by JSON Server. Deploy the API
-first, then set `VITE_API_URL` for the frontend to the API's `/notes` URL.
+The Vite frontend is in `frontend/`, and the JSON Server API is in `backend/`.
+Deploy the API first, then set `VITE_API_URL` for the frontend to the API's
+`/notes` URL.
 
 ### Deploy the API on Render
 
 1. Create a **Web Service** in Render and connect this repository.
-2. Set the root directory to the repository root, the build command to
-   `npm install`, and the start command to:
-
-   ```bash
-   npx --yes json-server@0.17.4 --watch db.json --host 0.0.0.0 --port $PORT
-   ```
-
+2. Set **Root Directory** to `backend`, **Build Command** to `npm install`,
+   and **Start Command** to `npm start`.
 3. After it deploys, check that `https://YOUR-API.onrender.com/notes` returns
    JSON.
 
@@ -154,16 +145,18 @@ Use a persistent database and a secured API for real user data.
 
 ### Deploy the frontend on Vercel
 
-1. Import the same repository in Vercel. Vercel should detect Vite; use
-   `npm run build` as the build command and `dist` as the output directory.
+1. Import the same repository in Vercel. Set **Root Directory** to
+   `frontend`, **Framework Preset** to Vite, **Build Command** to
+   `npm run build`, and **Output Directory** to `dist`.
 2. Add the environment variable `VITE_API_URL` with the full API endpoint,
    for example `https://YOUR-API.onrender.com/notes`.
 3. Deploy (or redeploy after setting the variable).
 
 ### Deploy the frontend on Render instead
 
-Create a **Static Site** in Render using this repository, with build command
-`npm install && npm run build` and publish directory `dist`. Add
+Create a **Static Site** in Render using this repository, with root directory
+`frontend`, build command `npm install && npm run build`, and publish directory
+`dist`. Add
 `VITE_API_URL` as an environment variable, then add a rewrite rule from `/*`
 to `/index.html` so direct visits to app routes work. The JSON Server API still
 needs to be deployed separately.
