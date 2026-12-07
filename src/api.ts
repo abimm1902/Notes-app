@@ -1,7 +1,17 @@
 
 import type { Note, NoteFormValues } from "./types/note";
 
-const API_URL = "http://localhost:3001/notes";
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "http://localhost:3001/notes" : undefined);
+
+function getApiUrl(): string {
+  if (!API_URL) {
+    throw new Error("VITE_API_URL must be set to the deployed API's /notes URL.");
+  }
+
+  return API_URL;
+}
 
 // Old database structure (for reading existing records)
 interface ApiNote {
@@ -31,7 +41,7 @@ function normalizeNote(data: ApiNote): Note {
 
 // GET - Fetch all notes
 export const getNotes = async (): Promise<Note[]> => {
-  const res = await fetch(API_URL);
+  const res = await fetch(getApiUrl());
 
   if (!res.ok) {
     throw new Error("Failed to fetch notes");
@@ -52,7 +62,7 @@ export const addNote = async (
     createdAt: new Date().toISOString(),
   };
 
-  const res = await fetch(API_URL, {
+  const res = await fetch(getApiUrl(), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -77,7 +87,7 @@ export const updateNote = async ({
   id: string;
   changes: Partial<Note>;
 }): Promise<Note> => {
-  const res = await fetch(`${API_URL}/${id}`, {
+  const res = await fetch(`${getApiUrl()}/${id}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -96,7 +106,7 @@ export const updateNote = async ({
 
 // DELETE - Delete a note
 export const deleteNote = async (id: string): Promise<boolean> => {
-  const res = await fetch(`${API_URL}/${id}`, {
+  const res = await fetch(`${getApiUrl()}/${id}`, {
     method: "DELETE",
   });
 

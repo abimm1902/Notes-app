@@ -130,6 +130,15 @@
       "pinned": false,
       "createdAt": "2026-12-03T12:29:47.889Z",
       "id": "EKndBNwBTKM"
+    },
+    {
+      "title": "gvjn kdvc",
+      "content": "kjnv cdkvcjn",
+      "category": "Work",
+      "color": "#d9c8ff",
+      "pinned": false,
+      "createdAt": "2026-12-07T06:31:23.568Z",
+      "id": "WdRxrZBCMvU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

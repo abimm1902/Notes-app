@@ -130,6 +130,44 @@ npm run build
 
 The production build will be generated in the `dist` folder.
 
+## Deploying
+
+This app is a frontend only; notes are served by JSON Server. Deploy the API
+first, then set `VITE_API_URL` for the frontend to the API's `/notes` URL.
+
+### Deploy the API on Render
+
+1. Create a **Web Service** in Render and connect this repository.
+2. Set the root directory to the repository root, the build command to
+   `npm install`, and the start command to:
+
+   ```bash
+   npx --yes json-server@0.17.4 --watch db.json --host 0.0.0.0 --port $PORT
+   ```
+
+3. After it deploys, check that `https://YOUR-API.onrender.com/notes` returns
+   JSON.
+
+JSON Server is suitable for a demo, not production: it has no authentication,
+and changes to `db.json` may be lost when the service restarts or redeploys.
+Use a persistent database and a secured API for real user data.
+
+### Deploy the frontend on Vercel
+
+1. Import the same repository in Vercel. Vercel should detect Vite; use
+   `npm run build` as the build command and `dist` as the output directory.
+2. Add the environment variable `VITE_API_URL` with the full API endpoint,
+   for example `https://YOUR-API.onrender.com/notes`.
+3. Deploy (or redeploy after setting the variable).
+
+### Deploy the frontend on Render instead
+
+Create a **Static Site** in Render using this repository, with build command
+`npm install && npm run build` and publish directory `dist`. Add
+`VITE_API_URL` as an environment variable, then add a rewrite rule from `/*`
+to `/index.html` so direct visits to app routes work. The JSON Server API still
+needs to be deployed separately.
+
 ## Learning Progress
 
 - **Phase 1:** React fundamentals and component creation
