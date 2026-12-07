@@ -14,3 +14,151 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the Oxlint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+
+
+
+
+# Notes App
+
+A simple and responsive Notes Management Application built using React and TypeScript. Users can create, view, edit, delete, search, filter, and pin their notes.
+
+## Features
+
+- Create new notes
+- View note details
+- Edit existing notes
+- Delete notes
+- Pin and unpin notes
+- Search notes with debouncing
+- Filter notes by category
+- Choose different note colors
+- Form validation
+- Unsaved changes warning
+- Responsive user interface
+- Redux Toolkit for state management
+- React Router for navigation
+
+## Technologies Used
+
+- React
+- TypeScript
+- Redux Toolkit
+- React Router
+- Tailwind CSS
+- HTML
+- CSS
+- JavaScript
+- JSON Server (Backend API)
+- Vite
+
+## Project Structure
+
+```text
+src/
+├── features/
+│   └── notes/
+│       ├── filtersSlice.ts
+│       └── notesSlice.ts
+├── hooks/
+│   └── useDebounce.ts
+├── Pages/
+│   ├── Home.tsx
+│   ├── NewNote.tsx
+│   ├── EditNote.tsx
+│   ├── NoteDetail.tsx
+│   ├── PinnedNotesPage.tsx
+│   └── NotFound.tsx
+├── store/
+│   ├── hooks.ts
+│   └── store.ts
+├── types/
+│   └── note.ts
+├── api.ts
+├── App.tsx
+└── main.tsx
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd NotesApp
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+VITE_API_URL=http://localhost:3001/notes
+```
+
+### 5. Start the JSON Server
+
+```bash
+npx json-server@0.17.4 --watch db.json --port 3001
+```
+
+### 6. Start the React application
+
+Open another terminal and run:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in the terminal.
+
+## Build for Production
+
+```bash
+npm run build
+```
+
+The production build will be generated in the `dist` folder.
+
+## Learning Progress
+
+- **Phase 1:** React fundamentals and component creation
+- **Phase 2:** Component structure and props
+- **Phase 3:** State management and event handling
+- **Phase 4:** Context API and custom hooks
+- **Phase 5:** Form validation and Tailwind CSS
+- **Phase 6:** Advanced React features
+- **Phase 7:** Redux Toolkit and state management
+- **Phase 8:** TypeScript conversion
+- **Phase 9:** Code cleanup, environment configuration, documentation, and deployment
+
+## Screenshots
+
+### Desktop View
+
+![Notes App Desktop View](./screenshots/Desktop_view.png)
+
+### Mobile View
+
+![Notes App Mobile View](./screenshots/Mobile_view.png)
+
+
+
+
+## Live Demo
+
+Coming soon.
+
+## Author
+
+Developed as a React learning project.
